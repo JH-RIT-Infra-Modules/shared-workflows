@@ -149,11 +149,11 @@ jobs:
       - name: Terraform Init
         working-directory: ${{ inputs.terraform_directory }}
         run: |
-          UPGRADE_FLAG=""
+          INIT_FLAG="-lockfile=readonly"
           if [ "${{ inputs.terraform_init_upgrade }}" = "true" ]; then
-            UPGRADE_FLAG="-upgrade"
+            INIT_FLAG="-upgrade"
           fi
-          terraform init $UPGRADE_FLAG \
+          terraform init $INIT_FLAG \
             $( [ -z "${{ vars.BACKEND_SUBSCRIPTION_ID }}" ] || echo -backend-config="subscription_id=${{ vars.BACKEND_SUBSCRIPTION_ID }}" ) \
             -backend-config="resource_group_name=${{ vars.BACKEND_RESOURCE_GROUP }}" \
             -backend-config="storage_account_name=${{ vars.BACKEND_STORAGE_ACCOUNT }}" \

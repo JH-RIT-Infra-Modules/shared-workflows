@@ -264,6 +264,11 @@ All workflows use this authentication payload:
 
 ### 💾 Terraform Backend Configuration
 
+By default, all workflows run `terraform init -lockfile=readonly`, so commit an
+up-to-date `.terraform.lock.hcl` to the Terraform configuration repository.
+Set the `terraform_init_upgrade` input to `true` to use `-upgrade` instead;
+Terraform does not allow combining it with `-lockfile=readonly`.
+
 All workflows initialize Terraform with this backend config:
 
 ```bash
